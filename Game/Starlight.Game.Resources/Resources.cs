@@ -15,22 +15,39 @@ public static class Resources
     /// </summary>
     public static void Initialize(string path)
     {
-        // Check if the path exists.
-        if (!File.Exists(path) && !Directory.Exists(path))
+        if (Resolve(path) is not {} resolved)
         {
             Log.Error("Resource path does not exist: {Path}", path);
             Environment.Exit(1);
+
+            return;
         }
 
-        if (path.EndsWith(".zip"))
+        Log.Information("Loading resources from {Path}", Path.GetFullPath(resolved));
+
+        if (resolved.EndsWith(".zip"))
         {
-            var archive = ZipFile.OpenRead(path);
+            var archive = ZipFile.OpenRead(resolved);
             Loader = new ZipLoader(archive);
         } else
         {
-            var resources = new DirectoryInfo(path);
+            var resources = new DirectoryInfo(resolved);
             Loader = new FolderLoader(resources);
         }
+    }
+
+    /// <summary>
+    ///     Resolves a configured resource path to the folder or archive to read, accepting a path
+    ///     with no extension when only the matching <c>.zip</c> is present.
+    /// </summary>
+    public static string? Resolve(string path)
+    {
+        if (Directory.Exists(path) || File.Exists(path))
+            return path;
+
+        var archive = path + ".zip";
+
+        return !path.EndsWith(".zip") && File.Exists(archive) ? archive : null;
     }
 }
 

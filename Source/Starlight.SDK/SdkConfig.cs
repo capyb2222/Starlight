@@ -31,7 +31,7 @@ public sealed class SdkConfig
     ///     validating their HMAC signature. Intended for local development
     ///     only, never enable in production.
     /// </summary>
-    public bool SkipSignatureCheck { get; set; }
+    public bool SkipSignatureCheck { get; set; } = true;
 
     /// <summary>
     ///     When true, skip decrypting the client's password when logging in.

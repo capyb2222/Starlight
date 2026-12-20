@@ -8,7 +8,7 @@ using Starlight.Game.Resources;
 using Starlight.Game.World;
 using Starlight.Protobuf.Registry;
 using Starlight.Protocol;
-using Starlight.Protocol.V70;
+using Starlight.Protocol.V73;
 using Starlight.Rpc;
 using Starlight.Rpc.Proto;
 using Starlight.Rpc.Tunnel;
@@ -24,7 +24,7 @@ file static class Session
     public static IServiceProvider Services()
     {
         var data = new GameData(new ConfigurationBuilder().Build());
-        var protocol = new V70ProtocolRegistry();
+        var protocol = new V73ProtocolRegistry();
 
         return new ServiceCollection()
             .AddLogging()
@@ -221,12 +221,31 @@ public sealed class WorldEntityIdTests
         var services = Session.Services();
         var world = new World(Session.Player(services, Session.Registry(), uid: 2001));
 
-        const uint monster = (uint)ProtEntityType.PROT_ENTITY_TYPE_MONSTER << 21;
-        const uint gadget = (uint)ProtEntityType.PROT_ENTITY_TYPE_GADGET << 21;
+        const int shift = 27;
+        const uint monster = (uint)ProtEntityType.PROT_ENTITY_TYPE_MONSTER << shift;
+        const uint gadget = (uint)ProtEntityType.PROT_ENTITY_TYPE_GADGET << shift;
 
         Assert.Equal(monster | 1, world.NextEntityId(ProtEntityType.PROT_ENTITY_TYPE_MONSTER));
         Assert.Equal(monster | 2, world.NextEntityId(ProtEntityType.PROT_ENTITY_TYPE_MONSTER));
         Assert.Equal(gadget | 3, world.NextEntityId(ProtEntityType.PROT_ENTITY_TYPE_GADGET));
+    }
+
+    [Fact]
+    public void NextEntityId_TypeIsRecoverableTheWayTheClientReadsIt()
+    {
+        var services = Session.Services();
+        var world = new World(Session.Player(services, Session.Registry(), uid: 2003));
+
+        foreach (var type in new[] {
+                     ProtEntityType.PROT_ENTITY_TYPE_AVATAR,
+                     ProtEntityType.PROT_ENTITY_TYPE_MONSTER,
+                     ProtEntityType.PROT_ENTITY_TYPE_GADGET,
+                     ProtEntityType.PROT_ENTITY_TYPE_WEAPON,
+                     ProtEntityType.PROT_ENTITY_TYPE_TEAM
+                 })
+        {
+            Assert.Equal((uint)type, world.NextEntityId(type) >> 27);
+        }
     }
 
     [Fact]

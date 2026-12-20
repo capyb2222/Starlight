@@ -111,6 +111,7 @@ public sealed class AvatarSkillData : Data
     public uint MaxChargeNum { get; set; }
 
     [JsonPropertyName("costElemVal")]
+    [JsonConverter(typeof(IntegralUInt32Converter))]
     public uint CostElemVal { get; set; }
 
     [JsonPropertyName("costElemType")]

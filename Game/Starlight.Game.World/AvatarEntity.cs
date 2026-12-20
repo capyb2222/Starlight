@@ -71,8 +71,11 @@ public sealed class AvatarEntity : SceneEntity
                 State = MotionState.MOTION_STATE_STANDBY
             },
             EntityClientData = new EntityClientData(),
+            AnimatorParaList = [new AnimatorParameterValueInfoPair()],
             EntityAuthorityInfo = new EntityAuthorityInfo {
                 AbilityInfo = new AbilitySyncStateInfo(),
+                RendererChangedInfo = new EntityRendererChangedInfo(),
+                AiInfo = new SceneEntityAiInfo { IsAiOpen = true, BornPos = CopyVector(position) },
                 BornPos = new Vector(),
                 ClientExtraInfo = new EntityClientExtraInfo { SkillAnchorPosition = new Vector() }
             },

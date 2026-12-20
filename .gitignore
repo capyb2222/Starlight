@@ -447,3 +447,9 @@ riderModule.iml
 data/
 config.json
 starlight.db
+keys/
+
+/Starlight-Patch/
+/Resources/
+
+stuff/

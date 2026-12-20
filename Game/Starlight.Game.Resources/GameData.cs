@@ -10,7 +10,7 @@ public sealed class GameData(IConfiguration config) : IHostedService
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {
-        var path = config.GetValue<string>("Game:ResourcesPath") ?? "./resources.zip";
+        var path = config.GetValue<string>("Game:ResourcesPath") ?? "./Resources";
 
         Resources.Initialize(path);
         DataLoader.Initialize(this);

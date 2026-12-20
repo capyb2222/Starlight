@@ -180,6 +180,7 @@ public sealed class MonsterHpDropData
     public uint DropId { get; set; }
 
     [JsonPropertyName("hpPercent")]
+    [JsonConverter(typeof(IntegralUInt32Converter))]
     public uint HpPercent { get; set; }
 }
 

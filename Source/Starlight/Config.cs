@@ -26,7 +26,7 @@ public sealed class Config
     ///     when no paths are configured. When disabled, empty paths use embedded keys and
     ///     configured paths must already exist.
     /// </summary>
-    public bool GenerateRsaKeys { get; set; } = true;
+    public bool GenerateRsaKeys { get; set; }
     public GameConfig Game { get; set; } = new();
     public GateConfig Gate { get; set; } = new();
     public DbGateConfig DbGate { get; set; } = new();

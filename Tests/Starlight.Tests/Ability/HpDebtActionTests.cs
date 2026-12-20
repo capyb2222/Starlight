@@ -11,7 +11,7 @@ using Starlight.Game.Resources;
 using Starlight.Game.Resources.Binary;
 using Starlight.Protobuf.Registry;
 using Starlight.Protocol;
-using Starlight.Protocol.V70;
+using Starlight.Protocol.V73;
 using Starlight.Rpc.Tunnel;
 using Xunit;
 using IMessage = Starlight.Protobuf.Core.IMessage;
@@ -237,9 +237,9 @@ public sealed class HpDebtActionTests
     }
 
     [Fact]
-    public void V70_ProtocolRoundTripsHpDebtReasonPaidDebtAndHealTag()
+    public void ProtocolRoundTripsHpDebtReasonPaidDebtAndHealTag()
     {
-        var protocol = new V70ProtocolRegistry();
+        var protocol = new V73ProtocolRegistry();
 
         var reason = RoundTrip(protocol, new EntityFightPropChangeReasonNotify {
             EntityId = 1,
@@ -279,7 +279,7 @@ public sealed class HpDebtActionTests
     private static (HpDebtService Service, RecordingForwarder Forwarder, ProtocolRegistry Protocol) RuntimeWithProtocol()
     {
         var forwarder = new RecordingForwarder();
-        var protocol = new V70ProtocolRegistry();
+        var protocol = new V73ProtocolRegistry();
         return (new HpDebtService(forwarder, protocol), forwarder, protocol);
     }
 

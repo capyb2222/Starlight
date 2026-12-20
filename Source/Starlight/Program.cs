@@ -20,7 +20,7 @@ using Starlight.Game.Resources;
 using Starlight.Game.World;
 using Starlight.Gate;
 using Starlight.Protobuf.Registry;
-using Starlight.Protocol.V70;
+using Starlight.Protocol.V73;
 using Starlight.Rpc;
 using Starlight.Rpc.Tunnel;
 using Starlight.Rpc.Tunnel.Connection;
@@ -74,7 +74,7 @@ internal static class Program
             LogLevel.MinimumLevel = builder.Configuration
                 .GetValue("LogLevel", LogEventLevel.Information);
 
-            var protocol = new V70ProtocolRegistry();
+            var protocol = new V73ProtocolRegistry();
 
             var moduleRegistry = new ModuleRegistry()
                 .AddGameComponent()
@@ -120,7 +120,7 @@ internal static class Program
                 .AddHostedService(s => s.GetRequiredService<GameData>())
                 .AddSingleton<WorldManager>()
                 // Client crypto contains the RSA keys used in dispatch, gate, & on the client.
-                .AddSingleton(_ => ClientCrypto.Create(builder.Configuration.GetValue("GenerateRsaKeys", defaultValue: true),
+                .AddSingleton(_ => ClientCrypto.Create(builder.Configuration.GetValue("GenerateRsaKeys", defaultValue: false),
                     builder.GetClientCryptoOptions()))
                 // RPC Tunnel: Used for connecting the gate & game servers.
                 .AddSingleton<ITunnelBroker, DirectTunnelBroker>()

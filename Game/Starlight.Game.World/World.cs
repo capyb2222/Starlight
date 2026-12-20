@@ -7,6 +7,8 @@ namespace Starlight.Game.World;
 public sealed class World
 {
     private const uint OwnerPeerId = 1;
+    private const int EntityIdTypeShift = 27;
+    private const uint EntityIdCounterMask = (1u << EntityIdTypeShift) - 1;
     private readonly Dictionary<IPlayer, uint> _peerIds = [];
     private readonly Dictionary<uint, IPlayer> _peers = [];
 
@@ -86,7 +88,8 @@ public sealed class World
         return scene;
     }
 
-    public uint NextEntityId(ProtEntityType type) => (uint)type << 21 | ++_nextEntityId & 0xFFFFFF;
+    public uint NextEntityId(ProtEntityType type) =>
+        (uint)type << EntityIdTypeShift | ++_nextEntityId & EntityIdCounterMask;
 
     private void Seat(IPlayer player, uint peerId)
     {

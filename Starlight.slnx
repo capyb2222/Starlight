@@ -31,6 +31,7 @@
     <Folder Name="/Protocol/">
         <Project Path="Protocol/Starlight.Protocol.Base/Starlight.Protocol.Base.csproj"/>
         <Project Path="Protocol/Starlight.Protocol.V70/Starlight.Protocol.V70.csproj"/>
+        <Project Path="Protocol/Starlight.Protocol.V73/Starlight.Protocol.V73.csproj"/>
     </Folder>
     <Folder Name="/Servers/">
         <Project Path="Source/Starlight.Game/Starlight.Game.csproj"/>

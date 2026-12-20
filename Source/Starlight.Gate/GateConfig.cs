@@ -12,7 +12,7 @@ public sealed class GateConfig
 
     /// When enabled, the gate server will report a *localhost* address
     /// instead of the public IP address.
-    public bool ServingLocal { get; set; }
+    public bool ServingLocal { get; set; } = true;
 
     public ushort ServePort { get; set; } = 22102;
 

@@ -12,7 +12,7 @@ using Starlight.Game.Resources.Excel;
 using Starlight.Game.World;
 using Starlight.Protobuf.Core;
 using Starlight.Protocol;
-using Starlight.Protocol.V70;
+using Starlight.Protocol.V73;
 using Starlight.Rpc;
 using Starlight.Rpc.Proto;
 using Starlight.Rpc.Tunnel;
@@ -907,7 +907,7 @@ public sealed class AvatarEquipTests
         if (includeWorld)
         {
             var worlds = new WorldManager();
-            var protocol = new V70ProtocolRegistry();
+            var protocol = new V73ProtocolRegistry();
             var router = new WorldAbilityRouter();
             var initializer = new AbilityInitializer(data);
 
