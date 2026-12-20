@@ -99,6 +99,7 @@ internal static class Program
                 .AddSingleton(interactiveConsole)
                 .AddCommands()
                 .AddSingleton(config.Chat)
+                .AddSingleton(config.Game.Watermark)
                 .AddSingleton<ServerFriendProfile>()
                 .AddSingleton<ChatService>()
                 .AddSingleton<ProfileCosmeticService>()

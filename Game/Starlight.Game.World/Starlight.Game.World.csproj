@@ -8,6 +8,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="Resources\*.luac"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\..\Source\Starlight.Game\Starlight.Game.csproj"/>
         <ProjectReference Include="..\Starlight.Game.Player\Starlight.Game.Player.csproj"/>
         <ProjectReference Include="..\Starlight.Game.Ability\Starlight.Game.Ability.csproj"/>

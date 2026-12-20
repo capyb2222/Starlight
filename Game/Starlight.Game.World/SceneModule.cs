@@ -18,7 +18,8 @@ public sealed class SceneModule(
     IPlayer player,
     IInvokeForwarder forwarder,
     ProtocolRegistry protocol,
-    GameData? data = null
+    GameData? data = null,
+    WatermarkConfig? watermark = null
 ) : IModule
 {
     [Lifecycle(LifecycleEvent.PlayerLogin)]
@@ -339,6 +340,33 @@ public sealed class SceneModule(
             IsPaused = false
         };
         yield return new SceneInitFinishRsp { EnterSceneToken = msg.EnterSceneToken };
+
+        if (BuildWatermark() is {} stamp)
+            yield return stamp;
+    }
+
+    private WindSeedType1Notify? BuildWatermark()
+    {
+        if (watermark is not { Enabled: true } config || string.IsNullOrWhiteSpace(config.Text))
+            return null;
+
+        var text = Watermark.Render(config.Text, config.Color, config.GradientTo);
+
+        if (!Watermark.Fits(text))
+        {
+            Log.Warning(
+                "Watermark {Text} does not fit once coloured; falling back to plain text.", config.Text);
+
+            text = config.Text;
+        }
+
+        if (!Watermark.Fits(text))
+        {
+            Log.Warning("Watermark {Text} is too long to send at all; skipping it.", config.Text);
+            return null;
+        }
+
+        return new WindSeedType1Notify { Payload = ByteString.CopyFrom(Watermark.Compile(text)) };
     }
 
     [Opcode]
