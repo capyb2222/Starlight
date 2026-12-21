@@ -9,6 +9,8 @@ namespace Starlight.Game.Player;
 
 public sealed class AvatarModule(IPlayer player, GameData data, GuidManager guidManager, IWeaponEntityService? weaponEntities = null) : IModule
 {
+    private const string DefaultElement = "Wind";
+
     private const uint AetherId = 10000005;
     private const uint LumineId = 10000007;
     private readonly Dictionary<uint, NetAvatar> _avatarState = [];
@@ -242,6 +244,8 @@ public sealed class AvatarModule(IPlayer player, GameData data, GuidManager guid
                     var guid = (ulong)player.Uid << 32 | 1;
                     var avatar = Avatar.Create(data, starterAvatarId, guid);
 
+                    ApplyDefaultElement(avatar);
+
                     var state = CreateState(avatar);
 
                     _avatars.Add(starterAvatarId, avatar);
@@ -346,6 +350,12 @@ public sealed class AvatarModule(IPlayer player, GameData data, GuidManager guid
         if (avatar is null)
             return null;
 
+        lock (player.StateLock)
+        {
+            if (ApplyDefaultElement(avatar) && _avatarState.TryGetValue(avatar.AvatarId, out var state))
+                SyncState(avatar, state);
+        }
+
         AvatarTeamUpdateNotify notify;
 
         lock (player.StateLock)
@@ -369,6 +379,33 @@ public sealed class AvatarModule(IPlayer player, GameData data, GuidManager guid
 
         await player.Send(notify);
         return avatar;
+    }
+
+    private bool ApplyDefaultElement(Avatar avatar)
+    {
+        if (avatar.CandSkillDepotIds.Count == 0
+            || !data.AvatarData.TryGetValue(avatar.AvatarId, out var config)
+            || avatar.SkillDepotId != config.SkillDepotId)
+            return false;
+
+        var depotId = DefaultElementDepot(avatar);
+
+        return depotId != 0 && avatar.SetSkillDepot(depotId);
+    }
+
+    private uint DefaultElementDepot(Avatar avatar)
+    {
+        foreach (var depotId in avatar.CandSkillDepotIds)
+        {
+            if (!data.AvatarSkillDepotData.TryGetValue(depotId, out var depot)
+                || !data.AvatarSkillData.TryGetValue(depot.EnergySkill, out var skill)
+                || !string.Equals(skill.CostElemType, DefaultElement, StringComparison.Ordinal))
+                continue;
+
+            return depotId;
+        }
+
+        return 0;
     }
 
     private static AvatarEquipChangeNotify CreateWeaponClearNotify(Avatar avatar)
