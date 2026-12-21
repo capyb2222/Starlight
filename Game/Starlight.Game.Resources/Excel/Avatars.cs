@@ -20,6 +20,9 @@ public sealed class AvatarData : Data
     [JsonPropertyName("skillDepotId")]
     public uint SkillDepotId { get; set; }
 
+    [JsonPropertyName("qualityType")]
+    public string QualityType { get; set; } = string.Empty;
+
     [JsonPropertyName("candSkillDepotIds")]
     public List<uint> CandSkillDepotIds { get; set; } = [];
 
@@ -148,6 +151,9 @@ public sealed class AvatarTalentData : Data
 
     [JsonPropertyName("paramList")]
     public List<float> ParamList { get; set; } = [];
+
+    [JsonPropertyName("mainCostItemId")]
+    public uint MainCostItemId { get; set; }
 }
 
 public sealed class InherentProudSkillOpenData

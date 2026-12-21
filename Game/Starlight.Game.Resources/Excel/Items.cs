@@ -14,6 +14,12 @@ public sealed class WeaponData : Data
     [JsonPropertyName("weaponPromoteId")]
     public uint WeaponPromoteId { get; set; }
 
+    [JsonPropertyName("rankLevel")]
+    public uint RankLevel { get; set; }
+
+    [JsonPropertyName("weaponType")]
+    public string WeaponType { get; set; } = string.Empty;
+
     [JsonPropertyName("weaponProp")]
     public List<WeaponPropertyData> WeaponProperties { get; set; } = [];
 
@@ -62,6 +68,9 @@ public sealed class MaterialData : Data
 
     [JsonPropertyName("useOnGain")]
     public bool UseOnGain { get; set; }
+
+    [JsonPropertyName("rankLevel")]
+    public uint RankLevel { get; set; }
 
     public bool IsInventoryMaterial => ItemType == "ITEM_MATERIAL" && !UseOnGain;
 }

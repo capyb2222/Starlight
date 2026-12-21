@@ -8,6 +8,13 @@ namespace Starlight.Game.Resources;
 
 public sealed class GameData(IConfiguration config) : IHostedService
 {
+    private const string AvatarMaterialType = "MATERIAL_AVATAR";
+    private const string GainAvatarUseOp = "ITEM_USE_GAIN_AVATAR";
+
+    private readonly Lock _avatarCardGate = new();
+    private Dictionary<uint, uint>? _avatarCards;
+    private Dictionary<uint, uint>? _cardsByAvatar;
+
     public Task StartAsync(CancellationToken cancellationToken)
     {
         var path = config.GetValue<string>("Game:ResourcesPath") ?? "./Resources";
@@ -19,6 +26,69 @@ public sealed class GameData(IConfiguration config) : IHostedService
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    public uint ResolveAvatarCard(uint itemId)
+    {
+        BuildAvatarCards();
+        return _avatarCards!.GetValueOrDefault(itemId);
+    }
+
+    public uint ResolveAvatarCardItem(uint avatarId)
+    {
+        BuildAvatarCards();
+        return _cardsByAvatar!.GetValueOrDefault(avatarId);
+    }
+
+    public bool IsObtainableAvatar(uint avatarId)
+    {
+        BuildAvatarCards();
+
+        return _cardsByAvatar!.ContainsKey(avatarId)
+               && AvatarData.TryGetValue(avatarId, out var avatar)
+               && AvatarSkillDepotData.ContainsKey(avatar.SkillDepotId)
+               && WeaponData.ContainsKey(avatar.InitialWeapon)
+               && Avatars.ContainsKey(avatarId);
+    }
+
+    private void BuildAvatarCards()
+    {
+        if (_avatarCards is not null)
+            return;
+
+        lock (_avatarCardGate)
+        {
+            if (_avatarCards is not null)
+                return;
+
+            var cards = new Dictionary<uint, uint>();
+            var byAvatar = new Dictionary<uint, uint>();
+
+            foreach (var material in MaterialData.Values)
+            {
+                if (!string.Equals(material.MaterialType, AvatarMaterialType, StringComparison.Ordinal))
+                    continue;
+
+                foreach (var use in material.ItemUse)
+                {
+                    if (!string.Equals(use.UseOp, GainAvatarUseOp, StringComparison.Ordinal))
+                        continue;
+
+                    foreach (var param in use.UseParam)
+                    {
+                        if (!uint.TryParse(param, out var avatarId) || avatarId == 0)
+                            continue;
+
+                        cards[material.Id] = avatarId;
+                        byAvatar.TryAdd(avatarId, material.Id);
+                        break;
+                    }
+                }
+            }
+
+            _cardsByAvatar = byAvatar;
+            _avatarCards = cards;
+        }
+    }
 
     public AbilityConfig? ResolveAbility(string name) =>
         Abilities.GetValueOrDefault(name);
