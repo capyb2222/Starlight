@@ -16,6 +16,7 @@ using Starlight.Game.Ability;
 using Starlight.Game.Ability.Handlers;
 using Starlight.Game.Modules;
 using Starlight.Game.Player;
+using Starlight.Game.Progression;
 using Starlight.Game.Resources;
 using Starlight.Game.World;
 using Starlight.Gate;
@@ -82,6 +83,7 @@ internal static class Program
                 .AddStarlightComponent()
                 .AddAbilityComponent()
                 .AddWorldComponent()
+                .AddProgressionComponent()
                 .Build();
 
             builder
@@ -100,6 +102,9 @@ internal static class Program
                 .AddCommands()
                 .AddSingleton(config.Chat)
                 .AddSingleton(config.Game.Watermark)
+                .AddSingleton(config.Game.Gacha)
+                .AddSingleton<GachaCatalog>()
+                .AddSingleton<GachaService>()
                 .AddSingleton<ServerFriendProfile>()
                 .AddSingleton<ChatService>()
                 .AddSingleton<ProfileCosmeticService>()

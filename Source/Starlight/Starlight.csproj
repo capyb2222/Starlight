@@ -20,6 +20,7 @@
         <ProjectReference Include="..\..\Game\Starlight.Game.Ability\Starlight.Game.Ability.csproj"/>
         <ProjectReference Include="..\..\Game\Starlight.Game.Player\Starlight.Game.Player.csproj"/>
         <ProjectReference Include="..\..\Game\Starlight.Game.World\Starlight.Game.World.csproj"/>
+        <ProjectReference Include="..\..\Game\Starlight.Game.Progression\Starlight.Game.Progression.csproj"/>
         <ProjectReference Include="..\..\Protocol\Starlight.Protocol.V73\Starlight.Protocol.V73.csproj"/>
         <ProjectReference Include="..\..\Libraries\Starlight.CodeGen.Component\Starlight.CodeGen.Component.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
         <ProjectReference Include="..\..\Libraries\Starlight.Common\Starlight.Common.csproj"/>

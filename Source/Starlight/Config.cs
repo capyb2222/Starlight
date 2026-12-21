@@ -4,6 +4,7 @@ using Starlight.Chat;
 using Starlight.Common;
 using Starlight.DbGate;
 using Starlight.Game;
+using Starlight.Game.Progression;
 using Starlight.Gate;
 using Starlight.SDK;
 
@@ -47,6 +48,7 @@ public sealed class Config
         defaults.Dispatch.Regions.Add(new DispatchRegionConfig());
         defaults.Dispatch.ClientCustomConfig.CodeSwitch.AddRange([3201, 3237, 3248, 3628, 4334]);
         defaults.Dispatch.ClientCustomConfig.CoverSwitch.Add(40);
+        defaults.Game.Gacha.Banners.AddRange(GachaDefaults.Banners());
 
         var config = JsonSerializer.Serialize(defaults, Constants.JsonOptions);
         File.WriteAllText("config.json", config);

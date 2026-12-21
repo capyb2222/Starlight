@@ -43,6 +43,33 @@ message NetPlayerState {
   map<uint32, int64> prop_values = 10;
   NetCheatToggles cheats = 11;
   map<uint32, NetSceneUnlocks> scene_unlocks = 12;
+  NetGachaState gacha = 13;
+}
+
+message NetGachaState {
+  repeated NetGachaPity pity = 1;
+  repeated NetGachaWish wishes = 2;
+  uint32 random_token = 3;
+}
+
+message NetGachaPity {
+  uint32 group_id = 1;
+  uint32 total_pulls = 2;
+  uint32 pity_five_star = 3;
+  uint32 pity_four_star = 4;
+  uint32 failed_featured_five_star = 5;
+  uint32 failed_featured_four_star = 6;
+  uint32 radiance_counter = 7;
+  uint32 pity_five_star_pool1 = 8;
+  uint32 pity_five_star_pool2 = 9;
+  uint32 pity_four_star_pool1 = 10;
+  uint32 pity_four_star_pool2 = 11;
+}
+
+message NetGachaWish {
+  uint32 schedule_id = 1;
+  uint32 item_id = 2;
+  uint32 progress = 3;
 }
 
 message NetCheatToggles {
