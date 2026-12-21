@@ -67,7 +67,7 @@ public sealed class InventoryModule(IPlayer player, GuidManager guidManager, Gam
         }
     }
 
-    public async Task<MaterialItem> AddMaterial(uint itemId, uint count)
+    public async Task<MaterialItem> AddMaterial(uint itemId, uint count, bool showHint = true)
     {
         ArgumentOutOfRangeException.ThrowIfZero(count);
         AddedItem change;
@@ -83,7 +83,7 @@ public sealed class InventoryModule(IPlayer player, GuidManager guidManager, Gam
         }
 
         if (change.Count > 0)
-            await NotifyAdded([change]);
+            await NotifyAdded([change], showHint);
 
         return (MaterialItem)change.Item;
     }
